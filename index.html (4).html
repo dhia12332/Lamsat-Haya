@@ -1,0 +1,778 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>لمسة حياء</title>
+<meta name="claude:search" content="متجر إلكتروني عربي للملابس المحجبة: جلباب وفساتين حجاب وسترات. ترويسة داكنة وبانر كبير وصفوف منتجات قابلة للتمرير، صفحة متجر بالتصنيفات والبحث، سلة وطلب بالدفع عند الاستلام مع سعر التوصيل حسب الولاية. بتصميم هادئ بلون البيج والأسود.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+/* Layout: dark header with centered logo, full-width beige banner, titled rows with thin side rules, snap-scroll product rails, beige footer with hours / wordmark / contact */
+:root{
+  --bg:#f1ebe9; --surface:#ffffff; --fg:#2b2224; --muted:#8c8280; --line:#d8ccc8; --title:#55504f;
+  --dark:#1c1616; --dark-fg:#ffffff; --beige:#e8dbd1; --beige-fg:#5a4a45; --hero-ink:#5a4a45;
+  --accent:#8f2d4f; --ok:#1f7a4d; --ok-soft:#dff3e8; --err:#b3392d;
+  --f-display:'Reem Kufi','Cairo',system-ui,sans-serif; --f-body:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --ease:cubic-bezier(.2,.75,.2,1); --gap:18px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171213; --surface:#221a1c; --fg:#f2e9e6; --muted:#a8999a; --line:#3b2f31; --title:#d8cbc8;
+  --dark:#0f0b0c; --beige:#2f2527; --beige-fg:#e8dcd2; --hero-ink:#e8dcd2;
+  --accent:#e58aa8; --ok:#6fd3a0; --ok-soft:#1b3328; --err:#ef7d70; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171213; --surface:#221a1c; --fg:#f2e9e6; --muted:#a8999a; --line:#3b2f31; --title:#d8cbc8;
+  --dark:#0f0b0c; --beige:#2f2527; --beige-fg:#e8dcd2; --hero-ink:#e8dcd2;
+  --accent:#e58aa8; --ok:#6fd3a0; --ok-soft:#1b3328; --err:#ef7d70; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;direction:rtl}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap.wide{max-width:1320px}
+
+/* header */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--dark);color:var(--dark-fg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--dark)}
+.hb{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"nav logo icons";align-items:center;gap:12px;min-height:88px;transition:min-height .4s var(--ease)}
+header.shrunk .hb{min-height:62px}
+.logo{grid-area:logo;justify-self:center;text-align:center;text-decoration:none;color:var(--dark-fg);font-family:var(--f-display);font-size:2rem;font-weight:600;line-height:1.1;transition:font-size .4s var(--ease)}
+header.shrunk .logo{font-size:1.5rem}
+.logo small{display:block;font-family:var(--f-body);font-size:.68rem;font-weight:400;opacity:.75;margin-top:2px}
+header.shrunk .logo small{display:none}
+nav.main{grid-area:nav;justify-self:start}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+nav.main li{position:relative}
+nav.main a{display:block;padding:10px 12px;text-decoration:none;font-size:.88rem;font-weight:700;white-space:nowrap}
+nav.main a:hover{opacity:.75}
+.sub{position:absolute;top:100%;right:0;min-width:190px;background:#2a2022;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .3s,transform .3s var(--ease),visibility 0s .3s}
+:root[data-theme="dark"] .sub{background:#1a1315}
+li.has-sub:hover .sub,li.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.sub a{padding:10px 16px;font-weight:600}
+.icons{grid-area:icons;justify-self:end;display:flex;gap:6px}
+.ibtn{position:relative;background:none;border:0;color:inherit;width:42px;height:42px;display:grid;place-items:center;border-radius:6px}
+.ibtn:hover{background:rgba(255,255,255,.1)}
+.ibtn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2}
+.badge{position:absolute;top:2px;left:0;min-width:18px;height:18px;border-radius:9px;background:var(--beige);color:#2b2224;font-size:.7rem;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.bump{animation:bump .6s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.3)}60%{transform:scale(.95)}100%{transform:scale(1)}}
+.burger{grid-area:burger;display:none}
+.sbar{background:#2a2022;padding-block:12px}
+.sbar input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 4px;font-size:1rem}
+.sbar input::placeholder{color:rgba(255,255,255,.6)}
+.sbar input:focus{outline:0;border-bottom-color:#fff}
+
+/* hero */
+.hero{min-height:clamp(260px,48vh,520px);display:grid;place-items:center;text-align:center;padding:48px 16px;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--beige) 55%,#fff) 0%,var(--beige) 70%) center/cover no-repeat;color:var(--hero-ink)}
+.hero h1{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.1}
+.hero p{margin:10px 0 24px}
+.rise{animation:rise .9s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.btn{display:inline-block;background:var(--beige);color:var(--beige-fg);border:0;border-radius:4px;padding:11px 28px;font-weight:700;text-decoration:none;box-shadow:0 3px 8px rgba(40,25,25,.25);transition:box-shadow .3s,transform .3s var(--ease)}
+.btn:hover{box-shadow:0 6px 14px rgba(40,25,25,.3);transform:translateY(-1px)}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.block{display:block;width:100%;text-align:center}
+.btn.ghost{background:transparent;color:inherit;box-shadow:none;border:1px solid var(--line)}
+
+/* section titles */
+.secT{display:flex;align-items:center;gap:22px;margin:56px 0 28px}
+.secT::before,.secT::after{content:"";flex:1;height:1px;background:var(--line)}
+.secT h2{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(1.4rem,3.4vw,2.2rem);color:var(--title);text-align:center}
+
+/* product card */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.card{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;background:none;border:0;padding:0;text-align:center;color:inherit}
+.card .pimg{display:grid;place-items:center;width:100%;aspect-ratio:3/4;background:var(--beige);position:relative;overflow:hidden;margin-bottom:8px}
+.card .pimg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;transition:transform 1s var(--ease)}
+.card .pimg>img.b{opacity:0;transition:opacity .6s,transform 1s var(--ease)}
+.card:hover .pimg>img.b{opacity:1}
+.card:not(:disabled):hover .pimg>img{transform:scale(1.04)}
+.card:disabled{cursor:default}
+.ph{color:var(--muted);font-size:.8rem}
+.tag{position:absolute;top:8px;right:8px;z-index:2;background:var(--dark);color:#fff;font-size:.72rem;font-weight:700;padding:1px 10px}
+.oos{position:absolute;z-index:2;inset:auto 0;top:38%;padding:10px 6px;background:rgba(255,255,255,.85);color:#2b2224;font-weight:700;font-size:.85rem}
+.card .cat{font-size:.72rem;color:var(--muted)}
+.card .nm{font-size:.95rem;font-weight:600;text-wrap:balance}
+.price{display:flex;gap:8px;justify-content:center;align-items:baseline;font-variant-numeric:tabular-nums;direction:rtl}
+.price b{font-size:.95rem}
+.price s{font-size:.8rem;color:var(--muted)}
+
+/* rail (carousel) */
+.car{position:relative}
+.rail{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.rail>.card{flex:0 0 calc((100% - 3*var(--gap))/4);scroll-snap-align:start}
+.arw{position:absolute;top:34%;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:var(--fg);box-shadow:0 2px 10px rgba(40,25,25,.3);font-size:1.4rem;line-height:1;display:grid;place-items:center;transition:opacity .3s,transform .3s var(--ease)}
+.arw:hover{transform:scale(1.08)}
+.arw.prev{right:-12px}
+.arw.next{left:-12px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);transition:background .3s,transform .3s}
+.dots button[aria-current="true"]{background:var(--muted);transform:scale(1.15)}
+.car.single .arw,.car.single .dots{display:none}
+.more{text-align:center;margin-top:30px}
+
+/* shop view */
+.shopbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:5px 16px;font-weight:600;transition:background .3s,color .3s}
+.chip:hover{background:var(--beige)}
+.chip[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.sortsel,.field input,.field select,.field textarea{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 12px;width:100%}
+.sortsel{width:auto}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px var(--gap);padding-bottom:56px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0}
+
+/* about + footer */
+.about{max-width:620px;margin:0 auto;text-align:center;color:var(--muted);padding-bottom:20px}
+.foot{background:var(--beige);color:var(--beige-fg);margin-top:56px;padding-block:48px}
+.fg{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center}
+.fg h3{margin:0 0 8px;font-weight:600;font-size:1rem}
+.fg p{margin:0}
+.fm{font-family:var(--f-display);font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;text-align:center}
+.fc{justify-self:end;text-align:right}
+.copy{background:var(--surface);color:var(--muted);text-align:center;font-size:.85rem;padding-block:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* overlays */
+.veil{position:fixed;inset:0;background:rgba(20,10,10,.5);z-index:40;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.veil.on{opacity:1;visibility:visible;transition-delay:0s}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--surface);z-index:50;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.3);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateX(-105%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.drawer.on{transform:none;visibility:visible;transition-delay:0s}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-family:var(--f-display);font-weight:500;font-size:1.3rem}
+.dh .ibtn:hover{background:var(--beige)}
+.db{flex:1;overflow-y:auto;padding:14px 18px;min-height:0}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center;animation:rise .5s var(--ease) both}
+.th{background:var(--beige);display:grid;place-items:center;overflow:hidden;position:relative;flex:none}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .ph{font-size:.6rem;text-align:center}
+.line .th{width:56px;height:72px}
+.line h4{margin:0;font-size:.95rem}
+.line small{color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;margin-top:4px}
+.qty button{background:none;border:0;width:30px;height:30px;font-size:1.1rem}
+.qty button:hover{background:var(--beige)}
+.qty span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.rm{background:none;border:0;color:var(--muted);font-size:.8rem;text-decoration:underline}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-weight:600;font-size:.9rem}
+.field .err{color:var(--err);font-size:.8rem;min-height:1em}
+.sum{background:var(--bg);padding:12px;margin-block:12px;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between;padding:2px 0}
+.sum .tot{font-weight:700;border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:1.05rem}
+.df{padding:14px 18px;border-top:1px solid var(--line)}
+.done{text-align:center;padding:12px 0}
+.done .ok{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ok-soft);color:var(--ok);font-size:1.7rem;margin-bottom:8px;animation:pop .6s var(--ease) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}60%{transform:scale(1.15)}to{transform:scale(1);opacity:1}}
+.done pre{text-align:right;white-space:pre-wrap;background:var(--bg);padding:12px;font-family:inherit;font-size:.9rem}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--surface);z-index:50;padding:22px;opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s}
+.modal.on{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition-delay:0s}
+.mh{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.mh .th{width:72px;height:96px}
+.modal h2{margin:0 0 4px;font-family:var(--f-display);font-weight:500}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin-block:6px 14px}
+.opt button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:5px 14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.opt button[aria-pressed="true"]{border-color:var(--dark);box-shadow:0 0 0 1px var(--dark)}
+.opt i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);display:inline-block}
+.lbl{font-weight:700;font-size:.9rem}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,16px);background:var(--dark);color:#fff;padding:10px 22px;z-index:60;font-weight:600;opacity:0;visibility:hidden;transition:transform .4s var(--ease),opacity .3s,visibility 0s .4s}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition-delay:0s}
+
+/* 3D tilt on product images (mouse only) */
+.card .pimg{transition:transform .7s var(--ease),box-shadow .5s;will-change:transform}
+.card .pimg.live{transition:transform .12s linear,box-shadow .5s;box-shadow:0 28px 46px -22px rgba(40,25,25,.6);z-index:5}
+.card .pimg>img{transform:translate3d(var(--px,0px),var(--py,0px),0)}
+.card:not(:disabled):hover .pimg>img{transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.08)}
+.card .pimg.live>img{transition:transform .12s linear}
+.card .pimg::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.38),transparent 55%)}
+.card .pimg.live::after{opacity:1}
+@media (max-width:860px){
+  .hb{grid-template-columns:auto 1fr auto;grid-template-areas:"burger logo icons" "nav nav nav";min-height:64px}
+  .logo{font-size:1.6rem}
+  .logo small{display:none}
+  .burger{display:grid}
+  nav.main{display:none;justify-self:stretch;padding-bottom:10px}
+  header.open nav.main{display:block}
+  nav.main ul{flex-direction:column}
+  .sub{position:static;opacity:1;visibility:visible;transform:none;background:transparent;padding-inline-start:14px}
+  .rail>.card{flex-basis:calc((100% - var(--gap))/2)}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arw.prev{right:-6px}.arw.next{left:-6px}
+  .fg{grid-template-columns:1fr;text-align:center}
+  .fc{justify-self:center;text-align:center}
+  :root{--gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rv{opacity:1;transform:none}
+}
+
+/* ===== classic gold theme ===== */
+:root{--gold:#c9a25a;--gold2:#ecd69a;--bg:#f6efe4;--title:#3a2a2c;--accent:#7a1f3d;--line:#cdb88f;--dark:#171011;--f-display:'Aref Ruqaa','Playfair Display',serif;--f-body:'Amiri','Cormorant Garamond',serif}
+body{font-size:19px;line-height:1.85}
+html[dir=ltr] body{direction:ltr}
+html[lang=fr] body,html[lang=en] body{font-size:21px;font-weight:600;line-height:1.6}
+html[lang=fr],html[lang=en]{--f-display:'Playfair Display','Cormorant Garamond',serif;--f-body:'Cormorant Garamond','Amiri',serif}
+header.site{border-bottom:1px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.logo{color:var(--gold2);font-size:2.5rem;font-weight:700}header.shrunk .logo{font-size:1.7rem}
+.logo small{color:var(--gold);opacity:1;font-size:.82rem;letter-spacing:.1em}
+nav.main a{font-size:1.08rem;color:#efe3cc}nav.main a:hover{color:var(--gold2);opacity:1}
+.hero{position:relative;min-height:clamp(360px,64vh,660px);color:#f1e4cc}
+.hero::before{content:"";position:absolute;inset:16px;border:1px solid rgba(201,162,90,.6);outline:1px solid rgba(201,162,90,.25);outline-offset:6px;pointer-events:none}
+.hero h1{font-weight:700;font-size:clamp(3rem,9vw,6rem);background:linear-gradient(180deg,#f8e8b8,#c9a25a 62%,#9c7430);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.hero p{font-size:clamp(1.2rem,2.8vw,1.7rem);color:#f3e7cf}
+.btn{background:linear-gradient(180deg,#f0dca0,#bb9449);color:#2a1a10;border:1px solid #96702c;border-radius:2px;font-size:1.1rem;padding:12px 36px}
+.secT{--line:var(--gold)}
+.secT h2{font-family:var(--f-display);font-size:clamp(1.8rem,4.4vw,2.6rem);color:var(--accent);font-weight:700}
+.card .nm{font-size:1.15rem;font-weight:700;color:var(--fg)}.card .cat{font-size:.92rem}
+.card .price b{color:var(--accent);font-size:1.2rem}
+.card .pimg{border:1px solid rgba(201,162,90,.55)}
+.about{font-size:1.25rem;line-height:2.1;max-width:760px;margin-inline:auto;text-align:center}
+.foot{background:var(--dark);color:#eadfc6;border-top:1px solid var(--gold)}.foot h3,.foot .fm{color:var(--gold2);font-family:var(--f-display)}
+.lang{display:flex;gap:2px;align-items:center;margin-inline-end:4px}
+.lang button{background:none;border:1px solid transparent;color:#efe3cc;font:700 .85rem/1 var(--f-body);padding:6px 8px;border-radius:3px}
+.lang button[aria-pressed=true]{border-color:var(--gold);color:var(--gold2)}
+@media(max-width:600px){.lang button{padding:5px 5px;font-size:.75rem}}
+</style>
+
+<header class="site" id="hdr">
+  <div class="wrap wide hb">
+    <button class="ibtn burger" id="burger" aria-label="القائمة" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="main" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li class="has-sub"><a href="#shop-all">المتجر ▾</a>
+          <div class="sub">
+            <a href="#shop-jilbab">جلباب</a>
+            <a href="#shop-robes">فساتين حجاب</a>
+            <a href="#shop-vestes">سترات</a>
+          </div>
+        </li>
+        <li><a href="#contact">اتصل بنا</a></li>
+        <li><a href="#about">من نحن</a></li>
+      </ul>
+    </nav>
+    <a class="logo" href="#home">لمسة حياء<small>ملابس المرأة المحجبة</small></a>
+    <div class="icons">
+      <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="ar">ع</button><button data-l="fr">FR</button><button data-l="en">EN</button></div>
+      <button class="ibtn" id="openSearch" aria-label="بحث" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <button class="ibtn" id="openCart" aria-label="السلة">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+        <span class="badge" id="count">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="sbar" id="sbar" hidden>
+    <div class="wrap wide"><input type="search" id="q" placeholder="ابحثي عن منتج" aria-label="بحث"></div>
+  </div>
+</header>
+
+<div id="home">
+  <section class="hero" id="hero">
+    <div>
+      <h1 class="rise" style="--d:.1s">لمسة حياء</h1>
+      <p class="rise" style="--d:.25s">جلاليب وفساتين حجاب وسترات، مع توصيل لكل الولايات</p>
+      <a class="btn rise" style="--d:.4s" href="#shop-all">تسوّقي الآن</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="secT rv"><h2>مجموعة لمسة حياء</h2></div>
+    <div class="car rv" id="car1"></div>
+    <div class="more rv"><a class="btn" href="#shop-all">عرض كل المنتجات</a></div>
+
+    <div class="secT rv"><h2>السترات والمعاطف</h2></div>
+    <div class="car rv" id="car2"></div>
+    <div class="more rv"><a class="btn" href="#shop-vestes">عرض كل السترات</a></div>
+
+    <div class="secT rv" id="about"><h2>من نحن</h2></div>
+    <p class="about rv">متجر ألبسة نسائية للمرأة المحجبة، نقدّم الجلاليب وفساتين الحجاب والسترات بمقاسات متعددة. نوصّل إلى كل ولايات الوطن والدفع عند الاستلام.</p>
+  </div>
+</div>
+
+<main id="shopView" hidden>
+  <div class="wrap">
+    <div class="secT"><h2 id="shopTitle">المتجر</h2></div>
+    <div class="shopbar">
+      <div class="chips" id="chips" role="group" aria-label="الأصناف"></div>
+      <select class="sortsel" id="sort" aria-label="الترتيب">
+        <option value="def">الترتيب الافتراضي</option>
+        <option value="asc">السعر: الأقل أولاً</option>
+        <option value="desc">السعر: الأعلى أولاً</option>
+      </select>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot" id="contact">
+    <div class="wrap wide fg">
+      <div>
+        <h3>أوقات العمل</h3>
+        <p>السبت - الخميس: 10:00 - 18:30</p>
+        <p>الجمعة: 15:30 - 19:00</p>
+      </div>
+      <div class="fm">لمسة حياء</div>
+      <div class="fc">
+        <h3>اتصلي بنا</h3>
+        <p class="ltr" id="phone">+213 699 72 01 64</p>
+        <p>الدفع عند الاستلام · التوصيل إلى 58 ولاية</p>
+      </div>
+    </div>
+  </div>
+  <div class="copy">© 2026 لمسة حياء. جميع الحقوق محفوظة.</div>
+</footer>
+
+<div class="veil" id="veil"></div>
+
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <div class="dh"><h2 id="dTitle">سلة التسوق</h2><button class="ibtn" id="closeCart" aria-label="إغلاق">✕</button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var PHONE="+213 699 72 01 64";
+var HERO_IMG="data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201600%20640%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3CradialGradient%20id=%22r%22%20cx=%22.5%22%20cy=%22.45%22%20r=%22.75%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%234a1527%22/%3E%3Cstop%20offset=%22.6%22%20stop-color=%22%232a0e18%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23150a0d%22/%3E%3C/radialGradient%3E%3Cpattern%20id=%22p%22%20width=%2260%22%20height=%2260%22%20patternUnits=%22userSpaceOnUse%22%3E%3Cpath%20d=%22M30%200L36%2024L60%2030L36%2036L30%2060L24%2036L0%2030L24%2024Z%22%20fill=%22none%22%20stroke=%22%23c9a25a%22%20stroke-width=%221%22%20opacity=%22.28%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect%20width=%221600%22%20height=%22640%22%20fill=%22url(%23r)%22/%3E%3Crect%20width=%221600%22%20height=%22640%22%20fill=%22url(%23p)%22/%3E%3Cellipse%20cx=%22800%22%20cy=%22300%22%20rx=%22520%22%20ry=%22230%22%20fill=%22%23c9a25a%22%20opacity=%22.10%22/%3E%3C/svg%3E"; /* مسار صورة البانر الرئيسي، اتركه فارغاً لعرض اللون الهادئ */
+var WIL=[["أدرار",1400],["الشلف",700],["الأغواط",1000],["أم البواقي",700],["باتنة",600],["بجاية",700],["بسكرة",800],["بشار",1400],["البليدة",500],["البويرة",600],["تمنراست",1600],["تبسة",800],["تلمسان",800],["تيارت",800],["تيزي وزو",600],["الجزائر",450],["الجلفة",900],["جيجل",700],["سطيف",600],["سعيدة",800],["سكيكدة",700],["سيدي بلعباس",800],["عنابة",700],["قالمة",700],["قسنطينة",600],["المدية",600],["مستغانم",700],["المسيلة",700],["معسكر",800],["ورقلة",1000],["وهران",700],["البيض",1100],["إليزي",1600],["برج بوعريريج",600],["بومرداس",500],["الطارف",800],["تندوف",1600],["تيسمسيلت",800],["الوادي",900],["خنشلة",700],["سوق أهراس",800],["تيبازة",500],["ميلة",700],["عين الدفلى",600],["النعامة",1100],["عين تموشنت",800],["غرداية",1000],["غليزان",800],["تيميمون",1500],["برج باجي مختار",1600],["أولاد جلال",900],["بني عباس",1500],["عين صالح",1600],["عين قزام",1600],["تقرت",1000],["جانت",1600],["المغير",900],["المنيعة",1100]];
+var CATS={all:"كل المنتجات",jilbab:"جلباب",robes:"فساتين حجاب",vestes:"سترات"};
+var C={blk:["أسود","#1f1a1f"],nav:["كحلي","#23304f"],rose:["وردي","#d99ab0"],mocha:["موكا","#8b6b5c"],sage:["أخضر فاتح","#8fa68a"],wine:["عنابي","#6e1f3a"],gray:["رمادي","#8d8a93"],sand:["رملي","#c9b79c"],plum:["بنفسجي","#6b3f7a"],olive:["زيتي","#6b6b3a"]};
+var SZ=["S","M","L","XL","XXL"];
+/* img / img2: مسار صورة المنتج وصورة ثانية تظهر عند التمرير. oos:true تعني نفدت الكمية. */
+var P=[
+ {id:1,n:"جلباب كلاسيك بسحّاب",c:"jilbab",p:4800,o:5600,col:["blk","nav","mocha"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8dcd6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ccc1bc%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M96%20170%20Q150%20150%20204%20170%20L238%20420%20Q150%20440%2062%20420Z%22%20fill=%22%231f1a1f%22/%3E%3Cpath%20d=%22M96%20170%20L40%20330%20L72%20342%20L108%20230Z%20M204%20170%20L260%20330%20L228%20342%20L192%20230Z%22%20fill=%22%23181418%22/%3E%3Cpath%20d=%22M150%20160%20V425%22%20stroke=%22%23241e24%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%231b171b%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%231b171b%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f1e8e1%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d4ccc6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M96%20170%20Q150%20150%20204%20170%20L238%20420%20Q150%20440%2062%20420Z%22%20fill=%22%2323304f%22/%3E%3Cpath%20d=%22M96%20170%20L40%20330%20L72%20342%20L108%20230Z%20M204%20170%20L260%20330%20L228%20342%20L192%20230Z%22%20fill=%22%231b253d%22/%3E%3Cpath%20d=%22M150%20160%20V425%22%20stroke=%22%2329385d%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%231f2b47%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%231f2b47%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:2,n:"جلباب كريب فضفاض",c:"jilbab",p:5200,col:["blk","wine","sage"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f1e8e1%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d4ccc6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M96%20170%20Q150%20150%20204%20170%20L238%20420%20Q150%20440%2062%20420Z%22%20fill=%22%231f1a1f%22/%3E%3Cpath%20d=%22M96%20170%20L40%20330%20L72%20342%20L108%20230Z%20M204%20170%20L260%20330%20L228%20342%20L192%20230Z%22%20fill=%22%23181418%22/%3E%3Cpath%20d=%22M150%20160%20V425%22%20stroke=%22%23241e24%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%231b171b%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%231b171b%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23efe3dc%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d2c7c1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M96%20170%20Q150%20150%20204%20170%20L238%20420%20Q150%20440%2062%20420Z%22%20fill=%22%236e1f3a%22/%3E%3Cpath%20d=%22M96%20170%20L40%20330%20L72%20342%20L108%20230Z%20M204%20170%20L260%20330%20L228%20342%20L192%20230Z%22%20fill=%22%2355182d%22/%3E%3Cpath%20d=%22M150%20160%20V425%22%20stroke=%22%23812444%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%23631b34%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%23631b34%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:3,n:"جلباب بأكمام واسعة",c:"jilbab",p:5900,o:6800,col:["gray","nav","sand"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23efe3dc%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d2c7c1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M96%20170%20Q150%20150%20204%20170%20L238%20420%20Q150%20440%2062%20420Z%22%20fill=%22%238d8a93%22/%3E%3Cpath%20d=%22M96%20170%20L40%20330%20L72%20342%20L108%20230Z%20M204%20170%20L260%20330%20L228%20342%20L192%20230Z%22%20fill=%22%236d6b72%22/%3E%3Cpath%20d=%22M150%20160%20V425%22%20stroke=%22%23a6a2ad%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%237e7c84%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%237e7c84%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8dcd6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ccc1bc%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M96%20170%20Q150%20150%20204%20170%20L238%20420%20Q150%20440%2062%20420Z%22%20fill=%22%2323304f%22/%3E%3Cpath%20d=%22M96%20170%20L40%20330%20L72%20342%20L108%20230Z%20M204%20170%20L260%20330%20L228%20342%20L192%20230Z%22%20fill=%22%231b253d%22/%3E%3Cpath%20d=%22M150%20160%20V425%22%20stroke=%22%2329385d%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%231f2b47%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%231f2b47%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:4,n:"جلباب مع حجاب مرافق",c:"jilbab",p:6500,col:["blk","plum","olive"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8dcd6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ccc1bc%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M96%20170%20Q150%20150%20204%20170%20L238%20420%20Q150%20440%2062%20420Z%22%20fill=%22%231f1a1f%22/%3E%3Cpath%20d=%22M96%20170%20L40%20330%20L72%20342%20L108%20230Z%20M204%20170%20L260%20330%20L228%20342%20L192%20230Z%22%20fill=%22%23181418%22/%3E%3Cpath%20d=%22M150%20160%20V425%22%20stroke=%22%23241e24%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%231b171b%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%231b171b%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f1e8e1%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d4ccc6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M96%20170%20Q150%20150%20204%20170%20L238%20420%20Q150%20440%2062%20420Z%22%20fill=%22%236b3f7a%22/%3E%3Cpath%20d=%22M96%20170%20L40%20330%20L72%20342%20L108%20230Z%20M204%20170%20L260%20330%20L228%20342%20L192%20230Z%22%20fill=%22%2353315f%22/%3E%3Cpath%20d=%22M150%20160%20V425%22%20stroke=%22%237e4a8f%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%2360386d%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%2360386d%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:5,n:"فستان حجاب ساتان",c:"robes",p:6200,col:["rose","wine","sage"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f1e8e1%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d4ccc6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M110%20170%20Q150%20158%20190%20170%20L178%20270%20L248%20430%20Q150%20450%2052%20430%20L122%20270Z%22%20fill=%22%23d99ab0%22/%3E%3Cpath%20d=%22M110%20170%20L68%20300%20L92%20310%20L120%20230Z%20M190%20170%20L232%20300%20L208%20310%20L180%20230Z%22%20fill=%22%23a97889%22/%3E%3Cpath%20d=%22M122%20270%20H178%22%20stroke=%22%23ffb5cf%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%23c38a9e%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%23c38a9e%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23efe3dc%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d2c7c1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M110%20170%20Q150%20158%20190%20170%20L178%20270%20L248%20430%20Q150%20450%2052%20430%20L122%20270Z%22%20fill=%22%236e1f3a%22/%3E%3Cpath%20d=%22M110%20170%20L68%20300%20L92%20310%20L120%20230Z%20M190%20170%20L232%20300%20L208%20310%20L180%20230Z%22%20fill=%22%2355182d%22/%3E%3Cpath%20d=%22M122%20270%20H178%22%20stroke=%22%23812444%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%23631b34%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%23631b34%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:6,n:"فستان حجاب كلوش",c:"robes",p:5400,o:6000,col:["nav","plum","sand"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23efe3dc%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d2c7c1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M110%20170%20Q150%20158%20190%20170%20L178%20270%20L248%20430%20Q150%20450%2052%20430%20L122%20270Z%22%20fill=%22%2323304f%22/%3E%3Cpath%20d=%22M110%20170%20L68%20300%20L92%20310%20L120%20230Z%20M190%20170%20L232%20300%20L208%20310%20L180%20230Z%22%20fill=%22%231b253d%22/%3E%3Cpath%20d=%22M122%20270%20H178%22%20stroke=%22%2329385d%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%231f2b47%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%231f2b47%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8dcd6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ccc1bc%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M110%20170%20Q150%20158%20190%20170%20L178%20270%20L248%20430%20Q150%20450%2052%20430%20L122%20270Z%22%20fill=%22%236b3f7a%22/%3E%3Cpath%20d=%22M110%20170%20L68%20300%20L92%20310%20L120%20230Z%20M190%20170%20L232%20300%20L208%20310%20L180%20230Z%22%20fill=%22%2353315f%22/%3E%3Cpath%20d=%22M122%20270%20H178%22%20stroke=%22%237e4a8f%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%2360386d%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%2360386d%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:7,n:"فستان حجاب مورّد",c:"robes",p:5800,col:["rose","mocha","gray"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8dcd6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ccc1bc%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M110%20170%20Q150%20158%20190%20170%20L178%20270%20L248%20430%20Q150%20450%2052%20430%20L122%20270Z%22%20fill=%22%23d99ab0%22/%3E%3Cpath%20d=%22M110%20170%20L68%20300%20L92%20310%20L120%20230Z%20M190%20170%20L232%20300%20L208%20310%20L180%20230Z%22%20fill=%22%23a97889%22/%3E%3Cpath%20d=%22M122%20270%20H178%22%20stroke=%22%23ffb5cf%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%23c38a9e%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%23c38a9e%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f1e8e1%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d4ccc6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M110%20170%20Q150%20158%20190%20170%20L178%20270%20L248%20430%20Q150%20450%2052%20430%20L122%20270Z%22%20fill=%22%238b6b5c%22/%3E%3Cpath%20d=%22M110%20170%20L68%20300%20L92%20310%20L120%20230Z%20M190%20170%20L232%20300%20L208%20310%20L180%20230Z%22%20fill=%22%236c5347%22/%3E%3Cpath%20d=%22M122%20270%20H178%22%20stroke=%22%23a47e6c%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%237d6052%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%237d6052%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:8,n:"فستان سهرة محتشم",c:"robes",p:8900,col:["blk","wine","nav"],oos:true,img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f1e8e1%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d4ccc6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M110%20170%20Q150%20158%20190%20170%20L178%20270%20L248%20430%20Q150%20450%2052%20430%20L122%20270Z%22%20fill=%22%231f1a1f%22/%3E%3Cpath%20d=%22M110%20170%20L68%20300%20L92%20310%20L120%20230Z%20M190%20170%20L232%20300%20L208%20310%20L180%20230Z%22%20fill=%22%23181418%22/%3E%3Cpath%20d=%22M122%20270%20H178%22%20stroke=%22%23241e24%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%231b171b%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%231b171b%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23efe3dc%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d2c7c1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M110%20170%20Q150%20158%20190%20170%20L178%20270%20L248%20430%20Q150%20450%2052%20430%20L122%20270Z%22%20fill=%22%236e1f3a%22/%3E%3Cpath%20d=%22M110%20170%20L68%20300%20L92%20310%20L120%20230Z%20M190%20170%20L232%20300%20L208%20310%20L180%20230Z%22%20fill=%22%2355182d%22/%3E%3Cpath%20d=%22M122%20270%20H178%22%20stroke=%22%23812444%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%23631b34%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%23631b34%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:9,n:"سترة طويلة بحزام",c:"vestes",p:4300,col:["sand","gray","blk"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23efe3dc%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d2c7c1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M112%20170%20Q150%20160%20188%20170%20L190%20400%20L110%20400Z%22%20fill=%22%23a79e9a%22/%3E%3Cpath%20d=%22M92%20168%20Q150%20150%20208%20168%20L226%20400%20Q150%20412%2074%20400Z%22%20fill=%22%23c9b79c%22/%3E%3Cpath%20d=%22M150%20160%20V402%22%20stroke=%22%239c8e79%22%20stroke-width=%224%22/%3E%3Cpath%20d=%22M96%20168%20L44%20330%20L74%20340%20L108%20235Z%20M204%20168%20L256%20330%20L226%20340%20L192%20235Z%22%20fill=%22%239c8e79%22/%3E%3Cpath%20d=%22M82%20290%20Q150%20302%20218%20290%22%20stroke=%22%23edd7b8%22%20stroke-width=%228%22%20fill=%22none%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%23b4a48c%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%23b4a48c%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8dcd6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ccc1bc%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M112%20170%20Q150%20160%20188%20170%20L190%20400%20L110%20400Z%22%20fill=%22%23a29a95%22/%3E%3Cpath%20d=%22M92%20168%20Q150%20150%20208%20168%20L226%20400%20Q150%20412%2074%20400Z%22%20fill=%22%238d8a93%22/%3E%3Cpath%20d=%22M150%20160%20V402%22%20stroke=%22%236d6b72%22%20stroke-width=%224%22/%3E%3Cpath%20d=%22M96%20168%20L44%20330%20L74%20340%20L108%20235Z%20M204%20168%20L256%20330%20L226%20340%20L192%20235Z%22%20fill=%22%236d6b72%22/%3E%3Cpath%20d=%22M82%20290%20Q150%20302%20218%20290%22%20stroke=%22%23a6a2ad%22%20stroke-width=%228%22%20fill=%22none%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%237e7c84%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%237e7c84%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:10,n:"سترة كتان صيفية",c:"vestes",p:3900,o:4500,col:["sand","sage","rose"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8dcd6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ccc1bc%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M112%20170%20Q150%20160%20188%20170%20L190%20400%20L110%20400Z%22%20fill=%22%23a29a95%22/%3E%3Cpath%20d=%22M92%20168%20Q150%20150%20208%20168%20L226%20400%20Q150%20412%2074%20400Z%22%20fill=%22%23c9b79c%22/%3E%3Cpath%20d=%22M150%20160%20V402%22%20stroke=%22%239c8e79%22%20stroke-width=%224%22/%3E%3Cpath%20d=%22M96%20168%20L44%20330%20L74%20340%20L108%20235Z%20M204%20168%20L256%20330%20L226%20340%20L192%20235Z%22%20fill=%22%239c8e79%22/%3E%3Cpath%20d=%22M82%20290%20Q150%20302%20218%20290%22%20stroke=%22%23edd7b8%22%20stroke-width=%228%22%20fill=%22none%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%23b4a48c%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%23b4a48c%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f1e8e1%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d4ccc6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M112%20170%20Q150%20160%20188%20170%20L190%20400%20L110%20400Z%22%20fill=%22%23a8a29d%22/%3E%3Cpath%20d=%22M92%20168%20Q150%20150%20208%20168%20L226%20400%20Q150%20412%2074%20400Z%22%20fill=%22%238fa68a%22/%3E%3Cpath%20d=%22M150%20160%20V402%22%20stroke=%22%236f816b%22%20stroke-width=%224%22/%3E%3Cpath%20d=%22M96%20168%20L44%20330%20L74%20340%20L108%20235Z%20M204%20168%20L256%20330%20L226%20340%20L192%20235Z%22%20fill=%22%236f816b%22/%3E%3Cpath%20d=%22M82%20290%20Q150%20302%20218%20290%22%20stroke=%22%23a8c3a2%22%20stroke-width=%228%22%20fill=%22none%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%2380957c%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%2380957c%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:11,n:"معطف شتوي صوف",c:"vestes",p:9800,col:["mocha","gray","nav"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f1e8e1%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d4ccc6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M112%20170%20Q150%20160%20188%20170%20L190%20400%20L110%20400Z%22%20fill=%22%23a8a29d%22/%3E%3Cpath%20d=%22M92%20168%20Q150%20150%20208%20168%20L226%20400%20Q150%20412%2074%20400Z%22%20fill=%22%238b6b5c%22/%3E%3Cpath%20d=%22M150%20160%20V402%22%20stroke=%22%236c5347%22%20stroke-width=%224%22/%3E%3Cpath%20d=%22M96%20168%20L44%20330%20L74%20340%20L108%20235Z%20M204%20168%20L256%20330%20L226%20340%20L192%20235Z%22%20fill=%22%236c5347%22/%3E%3Cpath%20d=%22M82%20290%20Q150%20302%20218%20290%22%20stroke=%22%23a47e6c%22%20stroke-width=%228%22%20fill=%22none%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%237d6052%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%237d6052%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23efe3dc%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d2c7c1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M112%20170%20Q150%20160%20188%20170%20L190%20400%20L110%20400Z%22%20fill=%22%23a79e9a%22/%3E%3Cpath%20d=%22M92%20168%20Q150%20150%20208%20168%20L226%20400%20Q150%20412%2074%20400Z%22%20fill=%22%238d8a93%22/%3E%3Cpath%20d=%22M150%20160%20V402%22%20stroke=%22%236d6b72%22%20stroke-width=%224%22/%3E%3Cpath%20d=%22M96%20168%20L44%20330%20L74%20340%20L108%20235Z%20M204%20168%20L256%20330%20L226%20340%20L192%20235Z%22%20fill=%22%236d6b72%22/%3E%3Cpath%20d=%22M82%20290%20Q150%20302%20218%20290%22%20stroke=%22%23a6a2ad%22%20stroke-width=%228%22%20fill=%22none%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%237e7c84%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%237e7c84%22/%3E%3C/g%3E%3C/svg%3E"},
+ {id:12,n:"سترة دنيم طويلة",c:"vestes",p:4600,col:["nav","blk","gray"],img:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23efe3dc%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d2c7c1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M112%20170%20Q150%20160%20188%20170%20L190%20400%20L110%20400Z%22%20fill=%22%23a79e9a%22/%3E%3Cpath%20d=%22M92%20168%20Q150%20150%20208%20168%20L226%20400%20Q150%20412%2074%20400Z%22%20fill=%22%2323304f%22/%3E%3Cpath%20d=%22M150%20160%20V402%22%20stroke=%22%231b253d%22%20stroke-width=%224%22/%3E%3Cpath%20d=%22M96%20168%20L44%20330%20L74%20340%20L108%20235Z%20M204%20168%20L256%20330%20L226%20340%20L192%20235Z%22%20fill=%22%231b253d%22/%3E%3Cpath%20d=%22M82%20290%20Q150%20302%20218%20290%22%20stroke=%22%2329385d%22%20stroke-width=%228%22%20fill=%22none%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%231f2b47%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%231f2b47%22/%3E%3C/g%3E%3C/svg%3E",img2:"data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20300%20400%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8dcd6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ccc1bc%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22300%22%20height=%22400%22%20fill=%22url(%23g)%22/%3E%3Cellipse%20cx=%22150%22%20cy=%22392%22%20rx=%2295%22%20ry=%2210%22%20fill=%22%23000%22%20opacity=%22.12%22/%3E%3Cg%20transform=%22translate(0,-20)%20scale(1,.97)%22%3E%3Cpath%20d=%22M112%20170%20Q150%20160%20188%20170%20L190%20400%20L110%20400Z%22%20fill=%22%23a29a95%22/%3E%3Cpath%20d=%22M92%20168%20Q150%20150%20208%20168%20L226%20400%20Q150%20412%2074%20400Z%22%20fill=%22%231f1a1f%22/%3E%3Cpath%20d=%22M150%20160%20V402%22%20stroke=%22%23181418%22%20stroke-width=%224%22/%3E%3Cpath%20d=%22M96%20168%20L44%20330%20L74%20340%20L108%20235Z%20M204%20168%20L256%20330%20L226%20340%20L192%20235Z%22%20fill=%22%23181418%22/%3E%3Cpath%20d=%22M82%20290%20Q150%20302%20218%20290%22%20stroke=%22%23241e24%22%20stroke-width=%228%22%20fill=%22none%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2282%22%20rx=%2246%22%20ry=%2254%22%20fill=%22%231b171b%22/%3E%3Cellipse%20cx=%22150%22%20cy=%2288%22%20rx=%2224%22%20ry=%2230%22%20fill=%22%23e9c8b0%22/%3E%3Cpath%20d=%22M104%20100%20Q150%20190%20196%20100%20L206%20190%20L94%20190Z%22%20fill=%22%231b171b%22/%3E%3C/g%3E%3C/svg%3E"}
+];
+var $=function(s){return document.querySelector(s)};
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fmt=function(n){return n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" د.ج"};
+function pic(p){return p.img?'<img src="'+p.img+'" alt="" loading="lazy">':'<span class="ph">صورة المنتج</span>'}
+var state={cat:"all",q:"",sort:"def",cart:[]};
+try{var s0=localStorage.getItem("lh_cart");if(s0)state.cart=JSON.parse(s0)||[]}catch(e){}
+function save(){try{localStorage.setItem("lh_cart",JSON.stringify(state.cart))}catch(e){}}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},1800)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* scroll reveal: visible by default, hidden only below the fold, then fades up */
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1,rootMargin:"0px 0px -30px 0px"}):null;
+function reveal(list,stagger){
+  if(RM||!io){list.forEach(function(el){el.classList.add("in")});return}
+  var vh=innerHeight;
+  list.forEach(function(el,i){el.classList.remove("in");el.classList.add("rv");if(stagger)el.style.transitionDelay=(i%4)*70+"ms"});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    list.forEach(function(el){if(el.getBoundingClientRect().top<vh)el.classList.add("in");else io.observe(el)});
+  })});
+  setTimeout(function(){list.forEach(function(el){el.classList.add("in")})},6000);
+}
+
+/* hero image slot */
+if(HERO_IMG)$("#hero").style.backgroundImage="url(\""+HERO_IMG+"\")";
+
+/* header */
+var hdr=$("#hdr");
+function onScroll(){hdr.classList.toggle("shrunk",scrollY>40)}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+$("#burger").addEventListener("click",function(){var o=hdr.classList.toggle("open");this.setAttribute("aria-expanded",o)});
+function closeMenu(){hdr.classList.remove("open");$("#burger").setAttribute("aria-expanded","false")}
+$("#openSearch").addEventListener("click",function(){
+  var sb=$("#sbar"),open=sb.hidden;sb.hidden=!open;this.setAttribute("aria-expanded",open);if(open)$("#q").focus();
+});
+$("#q").addEventListener("input",function(e){
+  state.q=e.target.value.trim();
+  if(!/^#shop-/.test(location.hash))location.hash="shop-all";else grid();
+});
+
+/* cards */
+function card(p){
+  return '<button class="card" data-add="'+p.id+'"'+(p.oos?' disabled':'')+'><span class="pimg">'+(p.o&&!p.oos?'<span class="tag">تخفيض</span>':'')+pic(p)+(p.img2?'<img class="b" src="'+p.img2+'" alt="" loading="lazy">':'')+(p.oos?'<span class="oos">نفدت الكمية</span>':'')+'</span><span class="cat">'+CATS[p.c]+'</span><span class="nm">'+esc(p.n)+'</span><span class="price">'+(p.o?'<s>'+fmt(p.o)+'</s>':'')+'<b>'+fmt(p.p)+'</b></span></button>';
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-add]");if(b&&!b.disabled)pick(+b.dataset.add)});
+
+/* rails */
+var cars=[];
+function mkCar(host,cats){
+  var items=P.filter(function(p){return cats.indexOf(p.c)>-1});
+  host.innerHTML='<button class="arw prev" aria-label="السابق">›</button><div class="rail" tabindex="0" aria-label="المنتجات">'+items.map(card).join("")+'</div><button class="arw next" aria-label="التالي">‹</button><div class="dots"></div>';
+  var rail=host.querySelector(".rail"),dots=host.querySelector(".dots"),cs=[].slice.call(rail.children);
+  function per(){var g=parseFloat(getComputedStyle(rail).columnGap)||0;return Math.max(1,Math.floor((rail.clientWidth+g)/(cs[0].offsetWidth+g)+.01))}
+  function cur(){
+    var cr=rail.getBoundingClientRect(),rtl=getComputedStyle(rail).direction==="rtl",best=0,bd=1e9;
+    cs.forEach(function(c,i){var r=c.getBoundingClientRect(),d=Math.abs(rtl?cr.right-r.right:r.left-cr.left);if(d<bd){bd=d;best=i}});
+    return best;
+  }
+  function pages(){return Math.ceil(cs.length/per())}
+  function page(){return Math.min(pages()-1,Math.round(cur()/per()))}
+  function go(n){var i=Math.max(0,Math.min(cs.length-1,n*per()));cs[i].scrollIntoView({behavior:RM?"auto":"smooth",inline:"start",block:"nearest"})}
+  function draw(){
+    if(!cs[0]||!cs[0].offsetWidth)return;
+    var n=pages(),a=page();host.classList.toggle("single",n<=1);
+    var h="";for(var i=0;i<n;i++)h+='<button data-i="'+i+'" aria-label="الصفحة '+(i+1)+'"'+(i===a?' aria-current="true"':'')+'></button>';
+    dots.innerHTML=h;
+  }
+  var raf;rail.addEventListener("scroll",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)},{passive:true});
+  host.querySelector(".prev").addEventListener("click",function(){go(page()-1)});
+  host.querySelector(".next").addEventListener("click",function(){go(page()+1)});
+  dots.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)});
+  rail.addEventListener("keydown",function(e){
+    if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+    var rtl=getComputedStyle(rail).direction==="rtl",next=(e.key==="ArrowLeft")===rtl;
+    e.preventDefault();go(page()+(next?1:-1));
+  });
+  cars.push(draw);draw();
+}
+addEventListener("resize",function(){cars.forEach(function(f){f()})});
+
+/* shop view */
+function chips(){
+  $("#chips").innerHTML=Object.keys(CATS).map(function(k){return '<button class="chip" data-c="'+k+'" aria-pressed="'+(state.cat===k)+'">'+CATS[k]+'</button>'}).join("");
+  $("#shopTitle").textContent=state.cat==="all"?"المتجر":CATS[state.cat];
+}
+$("#chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(b)location.hash="shop-"+b.dataset.c});
+$("#sort").addEventListener("change",function(e){state.sort=e.target.value;grid()});
+function grid(){
+  var l=P.filter(function(p){return(state.cat==="all"||p.c===state.cat)&&(!state.q||p.n.indexOf(state.q)>-1)});
+  if(state.sort==="asc")l.sort(function(a,b){return a.p-b.p});
+  if(state.sort==="desc")l.sort(function(a,b){return b.p-a.p});
+  $("#pgrid").innerHTML=l.length?l.map(card).join(""):'<div class="empty">لا توجد منتجات مطابقة لبحثك.</div>';
+  reveal([].slice.call(document.querySelectorAll("#pgrid .card")),true);
+}
+
+/* routing by hash */
+function route(){
+  var h=(location.hash||"#home").slice(1),m=/^shop-(all|jilbab|robes|vestes)$/.exec(h);
+  closeMenu();
+  if(m){
+    state.cat=m[1];$("#home").hidden=true;$("#shopView").hidden=false;chips();grid();scrollTo(0,0);
+  }else{
+    $("#home").hidden=false;$("#shopView").hidden=true;
+    cars.forEach(function(f){f()});
+    var t=h==="about"?$("#about"):h==="contact"?$("#contact"):null;
+    if(t)t.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});else scrollTo(0,0);
+  }
+}
+addEventListener("hashchange",route);
+
+/* picker */
+var sel={};
+function pick(id){
+  var p=P.find(function(x){return x.id===id});sel={p:p,col:p.col[0],size:"M"};drawPick();
+  $("#modal").classList.add("on");$("#veil").classList.add("on");
+}
+function drawPick(){
+  var p=sel.p;
+  $("#modal").innerHTML='<div class="mh"><div class="th">'+pic(p)+'</div><div><h2 id="mName">'+esc(p.n)+'</h2><div class="price" style="justify-content:flex-start"><b>'+fmt(p.p)+'</b>'+(p.o?'<s>'+fmt(p.o)+'</s>':'')+'</div></div></div>'
+  +'<div class="lbl" style="margin-top:12px">اللون: '+C[sel.col][0]+'</div><div class="opt">'+p.col.map(function(k){return '<button data-k="'+k+'" aria-pressed="'+(sel.col===k)+'"><i style="background:'+C[k][1]+'"></i>'+C[k][0]+'</button>'}).join("")+'</div>'
+  +'<div class="lbl">المقاس</div><div class="opt">'+SZ.map(function(s){return '<button data-s="'+s+'" aria-pressed="'+(sel.size===s)+'">'+s+'</button>'}).join("")+'</div>'
+  +'<div style="display:flex;gap:8px"><button class="btn dark" id="addBtn" style="flex:1">أضيفي إلى السلة</button><button class="btn ghost" id="cancelBtn">إلغاء</button></div>';
+}
+$("#modal").addEventListener("click",function(e){
+  var k=e.target.closest("[data-k]"),s=e.target.closest("[data-s]");
+  if(k){sel.col=k.dataset.k;drawPick()}
+  else if(s){sel.size=s.dataset.s;drawPick()}
+  else if(e.target.closest("#addBtn")){add(sel.p,sel.col,sel.size);closeAll();bump();toast("تمت الإضافة إلى السلة")}
+  else if(e.target.closest("#cancelBtn"))closeAll();
+});
+function add(p,col,size){
+  var key=p.id+"|"+col+"|"+size,it=state.cart.find(function(i){return i.key===key});
+  if(it)it.q++;else state.cart.push({key:key,id:p.id,col:col,size:size,q:1});
+  save();badge();
+}
+function badge(){$("#count").textContent=state.cart.reduce(function(a,i){return a+i.q},0)}
+function bump(){var b=$("#count");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+
+/* drawer */
+function openCart(){drawCart();$("#drawer").classList.add("on");$("#veil").classList.add("on")}
+function closeAll(){["#drawer","#modal","#veil"].forEach(function(s){$(s).classList.remove("on")})}
+$("#openCart").addEventListener("click",openCart);
+$("#closeCart").addEventListener("click",closeAll);
+$("#veil").addEventListener("click",closeAll);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+function subtotal(){return state.cart.reduce(function(a,i){return a+P.find(function(p){return p.id===i.id}).p*i.q},0)}
+function wilOpts(){return '<option value="">اختاري الولاية</option>'+WIL.map(function(w,i){return '<option value="'+i+'">'+(i+1)+' - '+w[0]+'</option>'}).join("")}
+var form={name:"",phone:"",wil:"",addr:""};
+function drawCart(){
+  $("#dTitle").textContent="سلة التسوق";
+  if(!state.cart.length){
+    $("#dBody").innerHTML='<div class="empty" style="padding:48px 0">سلتك فارغة.</div>';
+    $("#dFoot").innerHTML='<button class="btn block" id="goShop">متابعة التسوق</button>';return;
+  }
+  $("#dBody").innerHTML=state.cart.map(function(i,ix){
+    var p=P.find(function(x){return x.id===i.id}),c=C[i.col];
+    return '<div class="line" style="animation-delay:'+(ix*60)+'ms"><div class="th">'+pic(p)+'</div><div><h4>'+esc(p.n)+'</h4><small>'+c[0]+' · '+i.size+'</small><br><span class="qty"><button data-m="'+ix+'" aria-label="إنقاص">−</button><span>'+i.q+'</span><button data-p="'+ix+'" aria-label="زيادة">+</button></span> <button class="rm" data-r="'+ix+'">حذف</button></div><b style="font-variant-numeric:tabular-nums">'+fmt(p.p*i.q)+'</b></div>';
+  }).join("")
+  +'<h3 style="margin:16px 0 8px;font-family:var(--f-display);font-weight:500">معلومات الطلب</h3>'
+  +'<div class="field"><label for="fName">الاسم الكامل</label><input id="fName" value="'+esc(form.name)+'" autocomplete="name"><span class="err" id="eName"></span></div>'
+  +'<div class="field"><label for="fPhone">رقم الهاتف</label><input id="fPhone" inputmode="tel" value="'+esc(form.phone)+'" placeholder="05 XX XX XX XX" autocomplete="tel"><span class="err" id="ePhone"></span></div>'
+  +'<div class="field"><label for="fWil">الولاية</label><select id="fWil">'+wilOpts()+'</select><span class="err" id="eWil"></span></div>'
+  +'<div class="field"><label for="fAddr">العنوان (البلدية والحي)</label><textarea id="fAddr" rows="2">'+esc(form.addr)+'</textarea><span class="err" id="eAddr"></span></div>'
+  +'<div class="sum" id="sum"></div>';
+  $("#fWil").value=form.wil;
+  sum();
+  $("#dFoot").innerHTML='<button class="btn dark block" id="order">تأكيد الطلب · الدفع عند الاستلام</button>';
+}
+function sum(){
+  var s=subtotal(),d=form.wil!==""?WIL[+form.wil][1]:null;
+  $("#sum").innerHTML='<div><span>المجموع</span><span>'+fmt(s)+'</span></div><div><span>التوصيل</span><span>'+(d===null?"يُحدد حسب الولاية":fmt(d))+'</span></div><div class="tot"><span>الإجمالي</span><span>'+fmt(s+(d||0))+'</span></div>';
+}
+$("#dBody").addEventListener("input",function(e){
+  var m={fName:"name",fPhone:"phone",fWil:"wil",fAddr:"addr"}[e.target.id];
+  if(m){form[m]=e.target.value;if(m==="wil")sum()}
+});
+$("#dBody").addEventListener("click",function(e){
+  var m=e.target.closest("[data-m]"),p=e.target.closest("[data-p]"),r=e.target.closest("[data-r]");
+  if(m){var i=state.cart[+m.dataset.m];i.q--;if(i.q<1)state.cart.splice(+m.dataset.m,1)}
+  else if(p)state.cart[+p.dataset.p].q++;
+  else if(r)state.cart.splice(+r.dataset.r,1);
+  else return;
+  save();badge();bump();drawCart();
+});
+$("#dFoot").addEventListener("click",function(e){
+  if(e.target.id==="goShop"){closeAll();location.hash="shop-all"}
+  if(e.target.id==="order")submit();
+  if(e.target.id==="copyBtn"){
+    var t=$("#orderTxt").textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("تم النسخ")},function(){var r=document.createRange();r.selectNodeContents($("#orderTxt"));var s=getSelection();s.removeAllRanges();s.addRange(r);toast("حددي النص وانسخيه")});
+  }
+  if(e.target.id==="newBtn"){closeAll()}
+});
+function submit(){
+  var ok=true;
+  function chk(id,bad,msg){$(id).textContent=bad?msg:"";if(bad)ok=false}
+  chk("#eName",form.name.trim().length<3,"أدخلي الاسم الكامل");
+  chk("#ePhone",!/^0[5-7]\d{8}$/.test(form.phone.replace(/[\s.-]/g,"")),"أدخلي رقماً صحيحاً من 10 أرقام يبدأ بـ 05 أو 06 أو 07");
+  chk("#eWil",form.wil==="","اختاري الولاية");
+  chk("#eAddr",form.addr.trim().length<4,"أدخلي العنوان");
+  if(!ok)return;
+  var no="LH-"+Date.now().toString().slice(-6),d=WIL[+form.wil][1],s=subtotal();
+  var lines=state.cart.map(function(i){var p=P.find(function(x){return x.id===i.id});return "• "+p.n+" ("+C[i.col][0]+" / "+i.size+") × "+i.q+" = "+fmt(p.p*i.q)}).join("\n");
+  var txt="طلب رقم "+no+"\nالاسم: "+form.name.trim()+"\nالهاتف: \u2066"+form.phone.trim()+"\u2069\nالولاية: "+WIL[+form.wil][0]+"\nالعنوان: "+form.addr.trim()+"\n\n"+lines+"\n\nالتوصيل: "+fmt(d)+"\nالإجمالي عند الاستلام: "+fmt(s+d);
+  $("#dTitle").textContent="تم تسجيل الطلب";
+  $("#dBody").innerHTML='<div class="done"><div class="ok">✓</div><h3 style="margin:0 0 4px">شكراً '+esc(form.name.trim())+'</h3><p style="color:var(--muted);margin:0 0 12px">انسخي ملخص الطلب وأرسليه إلى الرقم <span class="ltr">'+PHONE+'</span> لتأكيد الطلب.</p><pre id="orderTxt">'+esc(txt)+'</pre></div>';
+  $("#dFoot").innerHTML='<button class="btn dark block" id="copyBtn">نسخ ملخص الطلب</button><button class="btn ghost block" id="newBtn" style="margin-top:8px">إغلاق</button>';
+  state.cart=[];save();badge();form={name:"",phone:"",wil:"",addr:""};
+}
+
+/* 3D tilt: the image turns toward the mouse, with a moving highlight and slight depth */
+(function(){
+  if(RM||!matchMedia("(hover:hover)").matches)return;
+  var last=null;
+  function reset(el){el.style.transform="";el.classList.remove("live");el.style.removeProperty("--px");el.style.removeProperty("--py")}
+  document.addEventListener("pointermove",function(e){
+    if(e.pointerType!=="mouse")return;
+    var el=e.target.closest?e.target.closest(".card:not(:disabled) .pimg"):null;
+    if(last&&last!==el){reset(last);last=null}
+    if(!el)return;
+    var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.transform="perspective(800px) rotateX("+((.5-y)*14).toFixed(2)+"deg) rotateY("+((x-.5)*14).toFixed(2)+"deg) scale3d(1.03,1.03,1.03)";
+    el.style.setProperty("--mx",(x*100).toFixed(1)+"%");el.style.setProperty("--my",(y*100).toFixed(1)+"%");
+    el.style.setProperty("--px",((.5-x)*16).toFixed(1)+"px");el.style.setProperty("--py",((.5-y)*16).toFixed(1)+"px");
+    el.classList.add("live");last=el;
+  });
+  document.documentElement.addEventListener("mouseleave",function(){if(last){reset(last);last=null}});
+})();
+
+mkCar($("#car1"),["jilbab","robes"]);
+mkCar($("#car2"),["vestes"]);
+badge();route();
+reveal([].slice.call(document.querySelectorAll("#home .rv")),false);
+</script>
+
+<script>
+(function(){
+var D=`الرئيسية|Accueil|Home
+المتجر|Boutique|Shop
+اتصل بنا|Contact|Contact
+اتصلي بنا|Contactez-nous|Contact us
+من نحن|À propos|About us
+ملابس المرأة المحجبة|Mode pour femmes voilées|Modest fashion for women
+جلباب|Jilbab|Jilbab
+فساتين حجاب|Robes hijab|Hijab dresses
+سترات|Vestes|Jackets
+السترات والمعاطف|Vestes et manteaux|Jackets & coats
+تسوّقي الآن|Découvrir la boutique|Shop now
+جلاليب وفساتين حجاب وسترات، مع توصيل لكل الولايات|Jilbabs, robes hijab et vestes, livrés dans toutes les wilayas|Jilbabs, hijab dresses and jackets, delivered to every province
+مجموعة لمسة حياء|Collection Lamsat Haya|The Lamsat Haya Collection
+عرض كل المنتجات|Voir tous les produits|View all products
+عرض كل السترات|Voir toutes les vestes|View all jackets
+متجر ألبسة نسائية للمرأة المحجبة، نقدّم الجلاليب وفساتين الحجاب والسترات بمقاسات متعددة. نوصّل إلى كل ولايات الوطن والدفع عند الاستلام.|Boutique de vêtements pour femmes voilées : jilbabs, robes hijab et vestes en plusieurs tailles. Livraison dans toutes les wilayas, paiement à la livraison.|A modest fashion store for women: jilbabs, hijab dresses and jackets in many sizes. Nationwide delivery with cash on delivery.
+ابحثي عن منتج|Rechercher un produit|Search for a product
+بحث|Recherche|Search
+القائمة الرئيسية|Menu principal|Main menu
+القائمة|Menu|Menu
+الأصناف|Catégories|Categories
+كل المنتجات|Tous les produits|All products
+الترتيب الافتراضي|Tri par défaut|Default order
+السعر: الأقل أولاً|Prix croissant|Price: low to high
+السعر: الأعلى أولاً|Prix décroissant|Price: high to low
+الترتيب|Trier|Sort
+تخفيض|Promo|Sale
+نفدت الكمية|Épuisé|Sold out
+أضيفي إلى السلة|Ajouter au panier|Add to cart
+تمت الإضافة إلى السلة|Ajouté au panier|Added to cart
+سلة التسوق|Panier|Shopping cart
+السلة|Panier|Cart
+سلتك فارغة.|Votre panier est vide.|Your cart is empty.
+متابعة التسوق|Continuer vos achats|Continue shopping
+لا توجد منتجات مطابقة لبحثك.|Aucun produit ne correspond à votre recherche.|No products match your search.
+اللون|Couleur|Color
+المقاس|Taille|Size
+المجموع|Sous-total|Subtotal
+التوصيل|Livraison|Delivery
+الإجمالي عند الاستلام|Total à la livraison|Total on delivery
+الإجمالي|Total|Total
+يُحدد حسب الولاية|Selon la wilaya|Depends on province
+الدفع عند الاستلام|Paiement à la livraison|Cash on delivery
+التوصيل إلى 58 ولاية|Livraison dans 58 wilayas|Delivery to 58 provinces
+تأكيد الطلب|Confirmer la commande|Confirm order
+معلومات الطلب|Informations de commande|Order details
+الاسم الكامل|Nom complet|Full name
+الاسم|Nom|Name
+رقم الهاتف|Numéro de téléphone|Phone number
+الهاتف|Téléphone|Phone
+اختاري الولاية|Choisir la wilaya|Choose province
+الولاية|Wilaya|Province
+العنوان (البلدية والحي)|Adresse (commune et quartier)|Address (municipality and area)
+العنوان|Adresse|Address
+أدخلي الاسم الكامل|Saisissez votre nom complet|Enter your full name
+أدخلي العنوان|Saisissez votre adresse|Enter your address
+أدخلي رقماً صحيحاً من 10 أرقام يبدأ بـ 05 أو 06 أو 07|Saisissez un numéro valide à 10 chiffres commençant par 05, 06 ou 07|Enter a valid 10-digit number starting with 05, 06 or 07
+تم تسجيل الطلب|Commande enregistrée|Order placed
+طلب رقم|Commande n°|Order no.
+شكراً|Merci|Thank you
+نسخ ملخص الطلب|Copier le récapitulatif|Copy order summary
+تم النسخ|Copié|Copied
+حددي النص وانسخيه|Sélectionnez le texte et copiez-le|Select the text and copy it
+انسخي ملخص الطلب وأرسليه إلى الرقم|Copiez le récapitulatif et envoyez-le au numéro|Copy the order summary and send it to
+لتأكيد الطلب.|pour confirmer la commande.|to confirm the order.
+أوقات العمل|Horaires|Opening hours
+السبت - الخميس: 10:00 - 18:30|Samedi - jeudi : 10:00 - 18:30|Sat - Thu: 10:00 - 18:30
+الجمعة: 15:30 - 19:00|Vendredi : 15:30 - 19:00|Fri: 15:30 - 19:00
+لمسة حياء. جميع الحقوق محفوظة.|Lamsat Haya. Tous droits réservés.|Lamsat Haya. All rights reserved.
+لمسة حياء|Lamsat Haya|Lamsat Haya
+إغلاق|Fermer|Close
+إلغاء|Annuler|Cancel
+حذف|Supprimer|Remove
+زيادة|Augmenter|Increase
+إنقاص|Diminuer|Decrease
+السابق|Précédent|Previous
+التالي|Suivant|Next
+الصفحة|Page|Page
+صورة المنتج|Photo du produit|Product photo
+أسود|Noir|Black
+كحلي|Bleu marine|Navy
+وردي|Rose|Pink
+موكا|Moka|Mocha
+أخضر فاتح|Vert sauge|Sage green
+عنابي|Bordeaux|Burgundy
+رمادي|Gris|Gray
+رملي|Sable|Sand
+بنفسجي|Prune|Plum
+زيتي|Olive|Olive
+جلباب كلاسيك بسحّاب|Jilbab classique à zip|Classic zip jilbab
+جلباب كريب فضفاض|Jilbab ample en crêpe|Loose crepe jilbab
+جلباب بأكمام واسعة|Jilbab à manches larges|Wide-sleeve jilbab
+جلباب مع حجاب مرافق|Jilbab avec hijab assorti|Jilbab with matching hijab
+فستان حجاب ساتان|Robe hijab en satin|Satin hijab dress
+فستان حجاب كلوش|Robe hijab évasée|Flared hijab dress
+فستان حجاب مورّد|Robe hijab à fleurs|Floral hijab dress
+فستان سهرة محتشم|Robe de soirée pudique|Modest evening gown
+سترة طويلة بحزام|Veste longue ceinturée|Long belted jacket
+سترة كتان صيفية|Veste d'été en lin|Summer linen jacket
+معطف شتوي صوف|Manteau d'hiver en laine|Winter wool coat
+سترة دنيم طويلة|Veste longue en denim|Long denim jacket
+د.ج|DA|DA
+أدرار|Adrar
+الشلف|Chlef
+الأغواط|Laghouat
+أم البواقي|Oum El Bouaghi
+باتنة|Batna
+بجاية|Béjaïa
+بسكرة|Biskra
+بشار|Béchar
+البليدة|Blida
+البويرة|Bouira
+تمنراست|Tamanrasset
+تبسة|Tébessa
+تلمسان|Tlemcen
+تيارت|Tiaret
+تيزي وزو|Tizi Ouzou
+الجزائر|Alger
+الجلفة|Djelfa
+جيجل|Jijel
+سطيف|Sétif
+سعيدة|Saïda
+سكيكدة|Skikda
+سيدي بلعباس|Sidi Bel Abbès
+عنابة|Annaba
+قالمة|Guelma
+قسنطينة|Constantine
+المدية|Médéa
+مستغانم|Mostaganem
+المسيلة|M'Sila
+معسكر|Mascara
+ورقلة|Ouargla
+وهران|Oran
+البيض|El Bayadh
+إليزي|Illizi
+برج بوعريريج|Bordj Bou Arreridj
+بومرداس|Boumerdès
+الطارف|El Tarf
+تندوف|Tindouf
+تيسمسيلت|Tissemsilt
+الوادي|El Oued
+خنشلة|Khenchela
+سوق أهراس|Souk Ahras
+تيبازة|Tipaza
+ميلة|Mila
+عين الدفلى|Aïn Defla
+النعامة|Naâma
+عين تموشنت|Aïn Témouchent
+غرداية|Ghardaïa
+غليزان|Relizane
+تيميمون|Timimoun
+برج باجي مختار|Bordj Badji Mokhtar
+أولاد جلال|Ouled Djellal
+بني عباس|Béni Abbès
+عين صالح|In Salah
+عين قزام|In Guezzam
+تقرت|Touggourt
+جانت|Djanet
+المغير|El M'Ghair
+المنيعة|El Meniaa`;
+var R=D.split("\n").map(function(l){return l.split("|")});
+var L={};["fr","en"].forEach(function(k,j){L[k]=R.map(function(r){return[r[0],r[j+1]||r[1]]}).sort(function(a,b){return b[0].length-a[0].length})});
+var lang="ar",orig=new WeakMap(),mine=new WeakMap(),oa=new WeakMap(),AT=["placeholder","aria-label","title","alt"];
+function tr(t){if(lang==="ar")return t;var p=L[lang];for(var i=0;i<p.length;i++)if(t.indexOf(p[i][0])>-1)t=t.split(p[i][0]).join(p[i][1]);return t}
+function doText(n){var o;if(orig.has(n)&&mine.get(n)===n.nodeValue)o=orig.get(n);else{o=n.nodeValue;orig.set(n,o)}var v=tr(o);mine.set(n,v);if(n.nodeValue!==v)n.nodeValue=v}
+function doAttr(e){var m=oa.get(e)||{};AT.forEach(function(a){if(!e.hasAttribute(a))return;var c=e.getAttribute(a);if(!(a in m)||m[a][1]!==c)m[a]=[c,c];var v=tr(m[a][0]);m[a]=[m[a][0],v];if(c!==v)e.setAttribute(a,v)});oa.set(e,m)}
+function walk(root){if(root.nodeType===3){if(/\S/.test(root.nodeValue))doText(root);return}if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.tagName))return;doAttr(root);for(var c=root.firstChild;c;c=c.nextSibling)walk(c)}
+var obs=new MutationObserver(function(ms){obs.disconnect();ms.forEach(function(m){if(m.type==="characterData"){if(/\S/.test(m.target.nodeValue))doText(m.target)}else m.addedNodes.forEach(walk)});go()});
+function go(){obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
+function set(l){lang=l;var h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";obs.disconnect();walk(document.body);go();document.querySelectorAll("#lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});try{localStorage.setItem("lh_lang",l)}catch(e){}}
+document.getElementById("lang").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+var s0="ar";try{s0=localStorage.getItem("lh_lang")||"ar"}catch(e){}
+go();set(L[s0]||s0==="ar"?s0:"ar");
+})();
+</script>
+</body></html>
