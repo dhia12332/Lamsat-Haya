@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dhia12332.github.io/Lamsat-Haya/sitemap.xml
